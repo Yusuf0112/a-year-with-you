@@ -33,14 +33,19 @@
 
   <main id="main-content">
     <section class="hero" aria-labelledby="page-title">
-      <img class="hero-image" src="assets/images/hero.jpg" alt="Foto kita berdua" lang="id">
+      <figure class="hero-portrait">
+        <img class="hero-image" src="assets/images/hero.jpg" alt="Foto kita berdua" lang="id" data-content-src="heroImage">
+      </figure>
+
       <div class="hero-content">
         <h1 id="page-title">The Invitation</h1>
-        <p lang="id">Untuk <span data-content="recipientName">[Nama Pasangan]</span>,</p>
+        <p class="hero-greeting" lang="id">Untuk <span data-content="recipientName">[Nama Pasangan]</span>,</p>
         <p lang="id" data-content="invitationMessage">Ada sebuah cerita kecil yang ingin aku bagikan denganmu. Pelan-pelan saja, ya. Setiap halamannya aku siapkan untukmu.</p>
+        <span class="ornament-divider" aria-hidden="true"></span>
+        <p class="hero-date" lang="id" data-content="specialDate">[Ganti: tanggal istimewa kalian]</p>
+        <p class="chapter-next"><a class="button" href="memories.html">Begin Our Story</a></p>
       </div>
     </section>
-    <p class="chapter-next"><a class="button" href="memories.html">Begin Our Story</a></p>
   </main>
 
   <footer class="site-footer">
