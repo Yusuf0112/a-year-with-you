@@ -1,0 +1,37 @@
+/* A Year With You: motion. Classes marked (JS) are added by later phases. */
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+@keyframes glow { 50% { filter: drop-shadow(0 0 0.8rem rgba(214, 181, 116, 0.7)); } }
+@keyframes drift {
+  from { transform: translate3d(0, -5vh, 0) rotate(0); }
+  to { transform: translate3d(4rem, 105vh, 0) rotate(280deg); }
+}
+
+main { animation: page-in 0.7s ease both; }
+.hero-content { animation: rise 1s 0.2s ease both; }
+.hero-content::before { animation: glow 5s ease-in-out infinite; }
+
+.button, .nav-toggle, .music-toggle, .envelope-button, .site-nav a {
+  transition: color 0.25s, background-color 0.25s, border-color 0.25s;
+}
+
+/* (JS) page exit */
+body main { transition: opacity 0.35s ease; }
+body.is-leaving main { animation: none; opacity: 0; }
+
+/* (JS) opened letter */
+.envelope-button[aria-expanded="true"] + .letter { animation: rise 0.9s ease both; }
+
+/* (JS) gold dust and petals */
+.particles { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.particle { position: absolute; top: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: 0.45; animation: drift 18s linear infinite; }
+.particle.petal { width: 12px; height: 9px; border-radius: 80% 0 80% 0; background: var(--rose); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .particles, .fireworks { display: none; }
+}
