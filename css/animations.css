@@ -35,3 +35,11 @@ body.is-leaving main { animation: none; opacity: 0; }
   }
   .particles, .fireworks { display: none; }
 }
+
+/* Invitation entrance */
+@keyframes unveil { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+.hero-portrait { animation: unveil 1.4s ease both; }
+.hero-content > * { animation: rise 0.9s ease both; }
+.hero-content > :nth-child(2) { animation-delay: 0.3s; }
+.hero-content > :nth-child(3) { animation-delay: 0.5s; }
+.hero-content > :nth-child(n + 4) { animation-delay: 0.7s; }
