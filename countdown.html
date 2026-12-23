@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Counting down to the New Year together.">
+  <title>One More Year With You | A Year With You</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/content.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/countdown.js" defer></script>
+</head>
+<body class="page page-countdown">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">A Year With You</a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Invitation</a></li>
+        <li><a href="memories.html">Memories</a></li>
+        <li><a href="reasons.html">Reasons</a></li>
+        <li><a href="letter.html">Letter</a></li>
+        <li><a href="countdown.html" aria-current="page">Countdown</a></li>
+        <li><a href="next-chapter.html">Next Chapter</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <header class="page-intro">
+      <h1>One More Year With You</h1>
+      <p lang="id">Sebentar lagi tahun berganti, dan aku ingin menyambutnya bersamamu.</p>
+    </header>
+
+    <section aria-labelledby="countdown-title">
+      <h2 id="countdown-title">Until 2027</h2>
+      <p><time datetime="2027-01-01T00:00:00+07:00">January 1, 2027, 00:00 (Jakarta time)</time></p>
+      <dl class="countdown" id="countdown" role="timer">
+        <div class="countdown-unit">
+          <dt>Days</dt>
+          <dd id="countdown-days">--</dd>
+        </div>
+        <div class="countdown-unit">
+          <dt>Hours</dt>
+          <dd id="countdown-hours">--</dd>
+        </div>
+        <div class="countdown-unit">
+          <dt>Minutes</dt>
+          <dd id="countdown-minutes">--</dd>
+        </div>
+        <div class="countdown-unit">
+          <dt>Seconds</dt>
+          <dd id="countdown-seconds">--</dd>
+        </div>
+      </dl>
+      <div class="celebration" id="celebration" hidden>
+        <h2>Happy New Year</h2>
+        <p lang="id" data-content="newYearMessage">Selamat tahun baru, sayang. Aku senang bisa membuka lembaran baru ini bersamamu.</p>
+      </div>
+      <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+    </section>
+    <p class="chapter-next"><a class="button" href="next-chapter.html">See Our Next Chapter</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p lang="id">Dibuat dengan sepenuh hati oleh <span data-content="senderName">[Nama Kamu]</span>.</p>
+    <button type="button" class="music-toggle" id="music-toggle" aria-pressed="false" hidden>Play music</button>
+    <audio id="bg-music" src="assets/music/our-song.mp3" preload="none" loop></audio>
+  </footer>
+</body>
+</html>

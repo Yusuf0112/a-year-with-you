@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="An invitation to a story made for someone special.">
+  <title>The Invitation | A Year With You</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/content.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body class="page page-invitation">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">A Year With You</a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Invitation</a></li>
+        <li><a href="memories.html">Memories</a></li>
+        <li><a href="reasons.html">Reasons</a></li>
+        <li><a href="letter.html">Letter</a></li>
+        <li><a href="countdown.html">Countdown</a></li>
+        <li><a href="next-chapter.html">Next Chapter</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="page-title">
+      <img class="hero-image" src="assets/images/hero.jpg" alt="Foto kita berdua" lang="id">
+      <div class="hero-content">
+        <h1 id="page-title">The Invitation</h1>
+        <p lang="id">Untuk <span data-content="recipientName">[Nama Pasangan]</span>,</p>
+        <p lang="id" data-content="invitationMessage">Ada sebuah cerita kecil yang ingin aku bagikan denganmu. Pelan-pelan saja, ya. Setiap halamannya aku siapkan untukmu.</p>
+      </div>
+    </section>
+    <p class="chapter-next"><a class="button" href="memories.html">Begin Our Story</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p lang="id">Dibuat dengan sepenuh hati oleh <span data-content="senderName">[Nama Kamu]</span>.</p>
+    <button type="button" class="music-toggle" id="music-toggle" aria-pressed="false" hidden>Play music</button>
+    <audio id="bg-music" src="assets/music/our-song.mp3" preload="none" loop></audio>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="A personal letter, written for you.">
+  <title>A Letter For You | A Year With You</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/content.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/letter.js" defer></script>
+</head>
+<body class="page page-letter">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">A Year With You</a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Invitation</a></li>
+        <li><a href="memories.html">Memories</a></li>
+        <li><a href="reasons.html">Reasons</a></li>
+        <li><a href="letter.html" aria-current="page">Letter</a></li>
+        <li><a href="countdown.html">Countdown</a></li>
+        <li><a href="next-chapter.html">Next Chapter</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <header class="page-intro">
+      <h1>A Letter For You</h1>
+      <p lang="id">Ada hal-hal yang lebih mudah aku tuliskan daripada aku ucapkan.</p>
+    </header>
+
+    <section class="envelope" id="envelope" aria-label="Love letter">
+      <button type="button" class="envelope-button" id="open-letter" aria-controls="love-letter" aria-expanded="false" hidden>Open the Envelope</button>
+
+      <article class="letter" id="love-letter" lang="id" tabindex="-1">
+        <p><time data-content="letter.date">[Ganti: tanggal surat]</time></p>
+        <p>Untuk <span data-content="recipientName">[Nama Pasangan]</span>,</p>
+        <div class="letter-body" id="letter-body">
+          <p data-content="letter.paragraphs.0">[Ganti: pembuka surat. Ceritakan apa yang kamu rasakan saat menulis ini.]</p>
+          <p data-content="letter.paragraphs.1">[Ganti: hal yang paling kamu syukuri darinya tahun ini.]</p>
+          <p data-content="letter.paragraphs.2">[Ganti: harapan atau janji yang ingin kamu sampaikan.]</p>
+        </div>
+        <p>Dengan sayang,<br><span data-content="senderName">[Nama Kamu]</span></p>
+      </article>
+    </section>
+    <p class="chapter-next"><a class="button" href="countdown.html">Count Down With Me</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p lang="id">Dibuat dengan sepenuh hati oleh <span data-content="senderName">[Nama Kamu]</span>.</p>
+    <button type="button" class="music-toggle" id="music-toggle" aria-pressed="false" hidden>Play music</button>
+    <audio id="bg-music" src="assets/music/our-song.mp3" preload="none" loop></audio>
+  </footer>
+</body>
+</html>
