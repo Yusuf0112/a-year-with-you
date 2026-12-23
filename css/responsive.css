@@ -21,3 +21,9 @@
   .reason-card, .celebration, .wish-list { background-size: 22px, 22px; }
   .brand { font-size: 1.35rem; }
 }
+
+/* Invitation on phones */
+@media (max-width: 45rem) {
+  .hero { gap: 2.75rem; }
+  .hero-portrait { max-width: 20rem; }
+}
