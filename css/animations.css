@@ -20,7 +20,18 @@ body main { transition: opacity 0.35s ease; }
 body.is-leaving main { animation: none; opacity: 0; }
 
 /* (JS) opened letter */
-.envelope-button[aria-expanded="true"] + .letter { animation: rise 0.9s ease both; }
+.envelope .letter {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1rem);
+  transition: opacity 0.9s ease, transform 0.9s ease, visibility 0.9s;
+}
+
+.envelope.is-open .letter {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
 
 /* (JS) gold dust and petals */
 .particles { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
