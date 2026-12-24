@@ -393,3 +393,54 @@ section { margin-bottom: 3rem; }
 
 .hero-content .chapter-next { margin: 1.5rem 0 0; }
 .music-toggle:disabled { opacity: 0.6; cursor: default; }
+
+/* Memory Film */
+.memory-film {
+  width: min(100% - 2rem, 850px);
+  margin: 4rem auto;
+  text-align: center;
+}
+
+.memory-film h2 {
+  margin-bottom: 0.75rem;
+}
+
+.memory-film > p {
+  max-width: 650px;
+  margin: 0 auto 1.5rem;
+}
+
+.memory-film-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--antique-gold, #D6B574);
+  border-radius: 12px;
+  background: #000;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.memory-film-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.memory-film-caption {
+  margin-top: 1rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .memory-film {
+    width: calc(100% - 2rem);
+    margin: 2.5rem auto;
+  }
+
+  .memory-film-frame {
+    border-radius: 8px;
+  }
+}
