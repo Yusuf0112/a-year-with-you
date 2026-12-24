@@ -20,14 +20,14 @@
     !hoursElement ||
     !minutesElement ||
     !secondsElement
-  ) {
-    return;
-  }
+  ) return;
 
   var timer = null;
+  var fireworksTimer = null;
   var animationFrame = null;
   var particles = [];
   var context = canvas ? canvas.getContext("2d") : null;
+
   var reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
@@ -141,12 +141,11 @@
     });
 
     context.globalAlpha = 1;
-
     animationFrame = window.requestAnimationFrame(animateFireworks);
   }
 
   function startFireworks() {
-    if (!canvas || !context || reducedMotion) return;
+    if (!canvas || !context || reducedMotion || fireworksTimer) return;
 
     canvas.hidden = false;
     resizeCanvas();
@@ -154,7 +153,7 @@
     createFirework();
     animateFireworks();
 
-    window.setInterval(function () {
+    fireworksTimer = window.setInterval(function () {
       if (document.visibilityState === "visible") {
         createFirework();
       }
@@ -164,15 +163,12 @@
   if (canvas) {
     canvas.hidden = true;
     resizeCanvas();
-
     window.addEventListener("resize", resizeCanvas);
   }
 
+  // Start with the celebration hidden, then calculate the actual state.
+  celebration.hidden = true;
   updateCountdown();
-
-  if (!celebration.hidden) {
-    celebration.hidden = true;
-  }
 
   if (targetDate > Date.now()) {
     timer = window.setInterval(updateCountdown, 1000);
@@ -180,6 +176,7 @@
 
   window.addEventListener("pagehide", function () {
     if (timer) window.clearInterval(timer);
+    if (fireworksTimer) window.clearInterval(fireworksTimer);
     if (animationFrame) window.cancelAnimationFrame(animationFrame);
   });
 })();
