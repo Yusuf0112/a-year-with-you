@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,6 +38,28 @@
       <h1>Our Little Universe</h1>
       <p lang="id">Di antara begitu banyak hari, ada beberapa yang ingin selalu aku simpan.</p>
     </header>
+
+    <!-- Our Memory Film -->
+    <section class="memory-film" aria-labelledby="film-title">
+      <h2 id="film-title">A Little Film About Us</h2>
+      <p lang="id">Beberapa momen mungkin sudah berlalu, tapi semuanya masih punya tempat di ingatan aku.</p>
+
+      <div class="memory-film-frame">
+        <video
+          class="memory-film-video"
+          controls
+          playsinline
+          preload="metadata"
+          aria-label="Video kompilasi kenangan kita">
+          <source src="assets/videos/our-memories.mp4" type="video/mp4">
+          Browser kamu tidak mendukung pemutaran video.
+        </video>
+      </div>
+
+      <p class="memory-film-caption" lang="id">
+        Some moments are too precious to forget.
+      </p>
+    </section>
 
     <section aria-labelledby="gallery-title">
       <h2 id="gallery-title">Moments We Keep</h2>
@@ -115,6 +138,7 @@
         </li>
       </ul>
     </section>
+
     <p class="chapter-next"><a class="button" href="reasons.html">Read the Reasons</a></p>
   </main>
 
