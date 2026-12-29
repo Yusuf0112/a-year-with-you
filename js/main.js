@@ -1,10 +1,12 @@
 
-/* Shared behaviour for all pages */
+/* A Year With You: shared behaviour for all pages */
 (function () {
   "use strict";
 
   var content = window.CONTENT || {};
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
   function lookup(path) {
     return path.split(".").reduce(function (value, key) {
@@ -12,27 +14,39 @@
     }, content);
   }
 
-  /* Storage can be blocked, so failures are ignored */
+  /* Storage helpers */
   function save(key, value) {
-    try { sessionStorage.setItem(key, value); } catch (e) {}
+    try {
+      sessionStorage.setItem(key, value);
+    } catch (e) {}
   }
 
   function load(key) {
-    try { return sessionStorage.getItem(key); } catch (e) { return null; }
+    try {
+      return sessionStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
   }
 
+  /* Dynamic page content */
   function fillContent() {
     document.querySelectorAll("[data-content]").forEach(function (el) {
       var value = lookup(el.dataset.content);
-      if (typeof value === "string") el.textContent = value;
+      if (typeof value === "string") {
+        el.textContent = value;
+      }
     });
 
     document.querySelectorAll("[data-content-src]").forEach(function (el) {
       var value = lookup(el.dataset.contentSrc);
-      if (value && value !== el.getAttribute("src")) el.src = value;
+      if (value && value !== el.getAttribute("src")) {
+        el.src = value;
+      }
     });
   }
 
+  /* Portrait fallback */
   function setupPortrait() {
     var img = document.querySelector(".hero-image");
     if (!img) return;
@@ -42,10 +56,13 @@
     }
 
     img.addEventListener("error", missing);
-    if (img.complete && !img.naturalWidth) missing();
+
+    if (img.complete && !img.naturalWidth) {
+      missing();
+    }
   }
 
-  /* Photo particles transform into the neon rose */
+  /* Smooth photo-to-pixel-rose transformation */
   function setupRoseTransformation() {
     var container = document.getElementById("rose-animation");
     if (!container) return;
@@ -54,14 +71,15 @@
     var rose = new Image();
 
     photo.src = "assets/images/hero.jpg";
-    rose.src = "assets/images/vintage-rose.svg";
+    rose.src = "assets/images/vintage-rose-pixel-art-transparent.png";
 
     function showStaticRose() {
       var image = document.createElement("img");
-      image.src = "assets/images/vintage-rose.svg";
+      image.src = rose.src;
       image.alt = "";
       image.setAttribute("aria-hidden", "true");
       image.className = "rose-static-image";
+
       container.replaceChildren(image);
       container.classList.add("rose-ready");
     }
@@ -73,14 +91,16 @@
 
     var loaded = 0;
 
-    function onImageLoaded() {
+    function imageLoaded() {
       loaded++;
-      if (loaded < 2) return;
-      startAnimation();
+
+      if (loaded === 2) {
+        startAnimation();
+      }
     }
 
-    photo.onload = onImageLoaded;
-    rose.onload = onImageLoaded;
+    photo.onload = imageLoaded;
+    rose.onload = imageLoaded;
 
     photo.onerror = showStaticRose;
     rose.onerror = showStaticRose;
@@ -88,6 +108,7 @@
     function startAnimation() {
       var width = 500;
       var height = 700;
+
       var canvas = document.createElement("canvas");
       var ctx = canvas.getContext("2d");
 
@@ -100,19 +121,18 @@
       canvas.height = height;
       canvas.className = "rose-particle-canvas";
       canvas.setAttribute("aria-hidden", "true");
-      container.replaceChildren(canvas);
-      container.classList.add("rose-ready");
 
-      var sourceCanvas = document.createElement("canvas");
-      var targetCanvas = document.createElement("canvas");
-      sourceCanvas.width = targetCanvas.width = width;
-      sourceCanvas.height = targetCanvas.height = height;
+      var source = document.createElement("canvas");
+      source.width = width;
+      source.height = height;
 
-      var sourceCtx = sourceCanvas.getContext("2d");
-      var targetCtx = targetCanvas.getContext("2d");
+      var sourceCtx = source.getContext("2d");
 
-      /* Crop the original photo to fill the animation area */
-      var scale = Math.max(width / photo.width, height / photo.height);
+      var scale = Math.max(
+        width / photo.width,
+        height / photo.height
+      );
+
       var drawWidth = photo.width * scale;
       var drawHeight = photo.height * scale;
 
@@ -124,153 +144,113 @@
         drawHeight
       );
 
-      targetCtx.drawImage(rose, 0, 0, width, height);
+      var imageData = sourceCtx.getImageData(
+        0, 0, width, height
+      ).data;
 
-      var sourceData = sourceCtx.getImageData(0, 0, width, height).data;
-      var targetData = targetCtx.getImageData(0, 0, width, height).data;
-
-      var sourcePoints = [];
-      var targetPoints = [];
-      var step = window.innerWidth < 600 ? 12 : 9;
+      var particles = [];
+      var step = window.innerWidth < 600 ? 11 : 8;
 
       for (var y = 0; y < height; y += step) {
         for (var x = 0; x < width; x += step) {
           var index = (y * width + x) * 4;
 
-          sourcePoints.push({
+          if (imageData[index + 3] < 100) continue;
+
+          particles.push({
             x: x,
             y: y,
-            color: "rgba(" + sourceData[index] + "," +
-              sourceData[index + 1] + "," +
-              sourceData[index + 2] + ",0.9)"
+            color:
+              "rgb(" +
+              imageData[index] + "," +
+              imageData[index + 1] + "," +
+              imageData[index + 2] + ")",
+            driftX: (Math.random() - 0.5) * 150,
+            driftY: -30 - Math.random() * 190,
+            size: 1.5 + Math.random() * 2
           });
-
-          if (targetData[index + 3] > 35) {
-            targetPoints.push({
-              x: x,
-              y: y,
-              r: targetData[index],
-              g: targetData[index + 1],
-              b: targetData[index + 2],
-              a: targetData[index + 3] / 255
-            });
-          }
         }
       }
 
-      if (!targetPoints.length || !sourcePoints.length) {
-        showStaticRose();
-        return;
-      }
-
-      /* Pair photo fragments with points on the rose illustration */
-      var count = Math.min(sourcePoints.length, targetPoints.length);
-      var particles = [];
-
-      for (var i = 0; i < count; i++) {
-        var sourceIndex = Math.floor(i * sourcePoints.length / count);
-        var targetIndex = Math.floor(i * targetPoints.length / count);
-        var from = sourcePoints[sourceIndex];
-        var to = targetPoints[targetIndex];
-
-        particles.push({
-          sx: from.x,
-          sy: from.y,
-          tx: to.x,
-          ty: to.y,
-          color: from.color,
-          red: to.r,
-          green: to.g,
-          blue: to.b,
-          alpha: to.a,
-          scatterX: (Math.random() - 0.5) * 180,
-          scatterY: (Math.random() - 0.5) * 180,
-          size: 1 + Math.random() * 1.5
-        });
-      }
+      container.replaceChildren(canvas);
+      container.classList.add("rose-ready");
 
       var startTime = 0;
-      var duration = 4200;
+      var duration = 3200;
 
-      function ease(value) {
-        return value < 0.5
-          ? 4 * value * value * value
-          : 1 - Math.pow(-2 * value + 2, 3) / 2;
+      function ease(t) {
+        return t < 0.5
+          ? 4 * t * t * t
+          : 1 - Math.pow(-2 * t + 2, 3) / 2;
       }
 
       function render(timestamp) {
-        if (!startTime) startTime = timestamp;
+        if (!startTime) {
+          startTime = timestamp;
+        }
 
         var elapsed = timestamp - startTime;
         var progress = Math.min(elapsed / duration, 1);
+        var dissolve = ease(progress);
 
         ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = "#050304";
+        ctx.fillStyle = "#030203";
         ctx.fillRect(0, 0, width, height);
 
         particles.forEach(function (particle) {
-          var x;
-          var y;
-          var color;
-          var alpha = 1;
+          var x = particle.x + particle.driftX * dissolve;
+          var y = particle.y + particle.driftY * dissolve;
+          var alpha = Math.max(0, 1 - dissolve);
 
-          if (progress < 0.3) {
-            var dissolve = ease(progress / 0.3);
-            x = particle.sx + particle.scatterX * dissolve;
-            y = particle.sy + particle.scatterY * dissolve;
-            color = particle.color;
-            alpha = 1 - dissolve * 0.15;
-          } else {
-            var gather = ease((progress - 0.3) / 0.7);
-            var scatterX = particle.sx + particle.scatterX;
-            var scatterY = particle.sy + particle.scatterY;
-
-            x = scatterX + (particle.tx - scatterX) * gather;
-            y = scatterY + (particle.ty - scatterY) * gather;
-
-            color = "rgba(" + particle.red + "," +
-              particle.green + "," + particle.blue + "," +
-              particle.alpha + ")";
-          }
+          if (alpha <= 0) return;
 
           ctx.globalAlpha = alpha;
-          ctx.fillStyle = color;
+          ctx.fillStyle = particle.color;
+          ctx.shadowBlur = 5;
+          ctx.shadowColor = "#ff294d";
 
-          if (progress > 0.3) {
-            ctx.shadowBlur = 7;
-            ctx.shadowColor = particle.red > 120
-              ? "#ff173d"
-              : "#ffc96b";
-          } else {
-            ctx.shadowBlur = 2;
-            ctx.shadowColor = "#ff3150";
-          }
-
-          ctx.fillRect(x, y, particle.size, particle.size);
+          ctx.fillRect(
+            x,
+            y,
+            particle.size,
+            particle.size
+          );
         });
 
         ctx.globalAlpha = 1;
         ctx.shadowBlur = 0;
 
-if (progress < 1) {
-  window.requestAnimationFrame(render);
-} else {
-  var finalRose = document.createElement("img");
+        if (progress < 1) {
+          window.requestAnimationFrame(render);
+        } else {
+          var finalRose = document.createElement("img");
 
-  finalRose.src = "assets/images/vintage-rose-pixel-art-transparent.png";
-  finalRose.alt = "";
-  finalRose.setAttribute("aria-hidden", "true");
-  finalRose.className = "rose-static-image";
+          finalRose.src = rose.src;
+          finalRose.alt = "";
+          finalRose.setAttribute("aria-hidden", "true");
+          finalRose.className = "rose-static-image";
+          finalRose.style.opacity = "0";
 
-  container.replaceChildren(finalRose);
-  container.classList.add("rose-ready");
-}
+          container.appendChild(finalRose);
+
+          window.requestAnimationFrame(function () {
+            canvas.classList.add("rose-fading");
+            finalRose.style.opacity = "1";
+          });
+
+          window.setTimeout(function () {
+            if (canvas.parentNode) {
+              canvas.remove();
+            }
+          }, 1900);
+        }
       }
 
       window.requestAnimationFrame(render);
     }
   }
 
+  /* Responsive navigation */
   function setupMenu() {
     var button = document.getElementById("nav-toggle");
     if (!button) return;
@@ -286,20 +266,27 @@ if (progress < 1) {
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" &&
-          button.getAttribute("aria-expanded") === "true") {
+      if (
+        event.key === "Escape" &&
+        button.getAttribute("aria-expanded") === "true"
+      ) {
         setOpen(false);
         button.focus();
       }
     });
   }
 
+  /* Background music */
   function setupMusic() {
     var audio = document.getElementById("bg-music");
     var button = document.getElementById("music-toggle");
+
     if (!audio || !button) return;
 
-    if (content.musicPath) audio.src = content.musicPath;
+    if (content.musicPath) {
+      audio.src = content.musicPath;
+    }
+
     audio.volume = 0.5;
     button.hidden = false;
 
@@ -341,12 +328,17 @@ if (progress < 1) {
     });
 
     window.addEventListener("pagehide", function () {
-      if (audio.currentTime) save("musicTime", audio.currentTime);
+      if (audio.currentTime) {
+        save("musicTime", audio.currentTime);
+      }
     });
 
-    if (load("musicOn") === "1") play();
+    if (load("musicOn") === "1") {
+      play();
+    }
   }
 
+  /* Floating gold dust and petals */
   function setupParticles() {
     if (reduceMotion) return;
 
@@ -358,26 +350,42 @@ if (progress < 1) {
 
     for (var i = 0; i < total; i++) {
       var dot = document.createElement("span");
-      dot.className = i % 6 === 0 ? "particle petal" : "particle";
+
+      dot.className = i % 6 === 0
+        ? "particle petal"
+        : "particle";
+
       dot.style.left = Math.random() * 100 + "%";
       dot.style.animationDelay = -Math.random() * 18 + "s";
       dot.style.animationDuration = 14 + Math.random() * 12 + "s";
+
       layer.appendChild(dot);
     }
 
     document.body.appendChild(layer);
   }
 
+  /* Page transitions */
   function setupTransitions() {
     if (reduceMotion) return;
 
     document.addEventListener("click", function (event) {
       var link = event.target.closest("a[href]");
 
-      if (!link || event.defaultPrevented || event.button !== 0 ||
-          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
-          link.target || link.getAttribute("href").charAt(0) === "#" ||
-          !/\.html$/.test(link.getAttribute("href"))) return;
+      if (
+        !link ||
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        link.target ||
+        link.getAttribute("href").charAt(0) === "#" ||
+        !/\.html$/.test(link.getAttribute("href"))
+      ) {
+        return;
+      }
 
       event.preventDefault();
       document.body.classList.add("is-leaving");
@@ -392,6 +400,7 @@ if (progress < 1) {
     });
   }
 
+  /* Initialize */
   fillContent();
   setupPortrait();
   setupRoseTransformation();
@@ -399,4 +408,5 @@ if (progress < 1) {
   setupMusic();
   setupParticles();
   setupTransitions();
+
 })();
