@@ -52,7 +52,9 @@
     if (!img) return;
 
     function missing() {
-      img.parentElement.classList.add("is-missing");
+      if (img.parentElement) {
+        img.parentElement.classList.add("is-missing");
+      }
     }
 
     img.addEventListener("error", missing);
@@ -62,48 +64,68 @@
     }
   }
 
-  /* Smooth photo-to-pixel-rose transformation */
+  /* Photo-to-pixel-rose transformation */
   function setupRoseTransformation() {
     var container = document.getElementById("rose-animation");
     if (!container) return;
 
+    var rosePath =
+      "assets/images/vintage-rose-pixel-art-transparent.png";
+
     var photo = new Image();
     var rose = new Image();
 
-    photo.src = "assets/images/hero.jpg";
-    rose.src = "assets/images/vintage-rose-pixel-art-transparent.png";
+    var animationStarted = false;
 
+    /* Always show the rose as a safe fallback */
     function showStaticRose() {
       var image = document.createElement("img");
-      image.src = rose.src;
+
+      image.src = rosePath;
       image.alt = "";
-      image.setAttribute("aria-hidden", "true");
       image.className = "rose-static-image";
+      image.setAttribute("aria-hidden", "true");
+
+      image.style.display = "block";
+      image.style.position = "relative";
+      image.style.width = "100%";
+      image.style.height = "100%";
+      image.style.minHeight = "300px";
+      image.style.objectFit = "contain";
+      image.style.opacity = "1";
+      image.style.visibility = "visible";
+      image.style.zIndex = "5";
+
+      container.style.position = "relative";
+      container.style.minHeight = "350px";
 
       container.replaceChildren(image);
       container.classList.add("rose-ready");
     }
 
-    if (reduceMotion) {
+    /* Load rose first so the screen never stays empty */
+    rose.onload = function () {
       showStaticRose();
-      return;
-    }
 
-    var loaded = 0;
-
-    function imageLoaded() {
-      loaded++;
-
-      if (loaded === 2) {
-        startAnimation();
+      if (!reduceMotion) {
+        photo.src = "assets/images/hero.jpg";
       }
-    }
+    };
 
-    photo.onload = imageLoaded;
-    rose.onload = imageLoaded;
+    rose.onerror = function () {
+      showStaticRose();
+    };
 
-    photo.onerror = showStaticRose;
-    rose.onerror = showStaticRose;
+    photo.onload = function () {
+      if (reduceMotion || animationStarted) return;
+
+      animationStarted = true;
+      startAnimation();
+    };
+
+    photo.onerror = function () {
+      showStaticRose();
+    };
 
     function startAnimation() {
       var width = 500;
@@ -128,6 +150,11 @@
 
       var sourceCtx = source.getContext("2d");
 
+      if (!sourceCtx) {
+        showStaticRose();
+        return;
+      }
+
       var scale = Math.max(
         width / photo.width,
         height / photo.height
@@ -144,9 +171,19 @@
         drawHeight
       );
 
-      var imageData = sourceCtx.getImageData(
-        0, 0, width, height
-      ).data;
+      var imageData;
+
+      try {
+        imageData = sourceCtx.getImageData(
+          0,
+          0,
+          width,
+          height
+        ).data;
+      } catch (e) {
+        showStaticRose();
+        return;
+      }
 
       var particles = [];
       var step = window.innerWidth < 600 ? 11 : 8;
@@ -172,7 +209,39 @@
         }
       }
 
-      container.replaceChildren(canvas);
+      if (!particles.length) {
+        showStaticRose();
+        return;
+      }
+
+      /* Keep the rose visible underneath the animation */
+      var finalRose = document.createElement("img");
+
+      finalRose.src = rosePath;
+      finalRose.alt = "";
+      finalRose.className = "rose-static-image";
+      finalRose.setAttribute("aria-hidden", "true");
+
+      finalRose.style.display = "block";
+      finalRose.style.position = "absolute";
+      finalRose.style.inset = "0";
+      finalRose.style.width = "100%";
+      finalRose.style.height = "100%";
+      finalRose.style.objectFit = "contain";
+      finalRose.style.opacity = "0";
+      finalRose.style.zIndex = "2";
+      finalRose.style.transition = "opacity 1.5s ease";
+
+      canvas.style.position = "absolute";
+      canvas.style.inset = "0";
+      canvas.style.width = "100%";
+      canvas.style.height = "100%";
+      canvas.style.zIndex = "3";
+
+      container.style.position = "relative";
+      container.style.minHeight = "350px";
+
+      container.replaceChildren(finalRose, canvas);
       container.classList.add("rose-ready");
 
       var startTime = 0;
@@ -194,8 +263,6 @@
         var dissolve = ease(progress);
 
         ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = "#030203";
-        ctx.fillRect(0, 0, width, height);
 
         particles.forEach(function (particle) {
           var x = particle.x + particle.driftX * dissolve;
@@ -223,31 +290,21 @@
         if (progress < 1) {
           window.requestAnimationFrame(render);
         } else {
-          var finalRose = document.createElement("img");
-
-          finalRose.src = rose.src;
-          finalRose.alt = "";
-          finalRose.setAttribute("aria-hidden", "true");
-          finalRose.className = "rose-static-image";
-          finalRose.style.opacity = "0";
-
-          container.appendChild(finalRose);
-
-          window.requestAnimationFrame(function () {
-            canvas.classList.add("rose-fading");
-            finalRose.style.opacity = "1";
-          });
+          finalRose.style.opacity = "1";
 
           window.setTimeout(function () {
             if (canvas.parentNode) {
               canvas.remove();
             }
-          }, 1900);
+          }, 1700);
         }
       }
 
       window.requestAnimationFrame(render);
     }
+
+    /* Start loading the rose */
+    rose.src = rosePath;
   }
 
   /* Responsive navigation */
@@ -357,7 +414,8 @@
 
       dot.style.left = Math.random() * 100 + "%";
       dot.style.animationDelay = -Math.random() * 18 + "s";
-      dot.style.animationDuration = 14 + Math.random() * 12 + "s";
+      dot.style.animationDuration =
+        14 + Math.random() * 12 + "s";
 
       layer.appendChild(dot);
     }
