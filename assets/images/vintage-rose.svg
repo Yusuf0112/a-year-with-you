@@ -1,0 +1,75 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700">
+  <defs>
+    <filter id="redGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="goldGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g fill="none" stroke="#ff1744" stroke-width="2.2"
+     stroke-linecap="round" stroke-linejoin="round"
+     filter="url(#redGlow)">
+    <path d="M250 305 C185 300 145 275 150 220
+      C155 180 195 160 220 180 C230 125 290 120 310 165
+      C355 135 400 180 380 225 C410 265 350 310 250 305Z"/>
+    <path d="M160 225 C190 235 190 175 225 180
+      C250 185 250 220 225 240"/>
+    <path d="M220 180 C245 145 280 160 285 195
+      C290 220 265 235 240 230"/>
+    <path d="M310 165 C340 185 340 220 310 235
+      C290 250 270 230 275 205"/>
+    <path d="M380 225 C355 245 350 280 315 285
+      C280 290 270 265 285 245"/>
+    <path d="M150 220 C175 260 200 285 250 305"/>
+    <path d="M250 305 C300 320 355 300 380 265"/>
+    <path d="M190 210 C220 205 220 250 250 260
+      C285 275 325 250 335 215"/>
+    <path d="M220 180 C210 215 240 240 265 245
+      C295 250 310 220 310 195"/>
+    <path d="M240 230 C220 250 240 280 270 275
+      C295 270 300 250 285 245"/>
+    <path d="M250 305 C245 340 250 380 250 425"/>
+  </g>
+
+  <g fill="none" stroke="#ffca67" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round"
+     filter="url(#goldGlow)">
+    <path d="M250 305 C248 400 260 510 250 650"/>
+    <path d="M250 430 C210 390 160 385 115 410
+      C150 455 205 465 250 430Z"/>
+    <path d="M250 430 C205 420 165 410 115 410"/>
+    <path d="M250 430 C205 435 180 445 150 450"/>
+    <path d="M250 500 C300 455 350 455 395 480
+      C360 520 305 530 250 500Z"/>
+    <path d="M250 500 C300 490 350 480 395 480"/>
+    <path d="M250 500 C300 505 340 510 365 510"/>
+    <path d="M250 565 C220 535 190 540 170 565
+      C195 595 230 590 250 565Z"/>
+    <path d="M250 565 C220 570 195 570 170 565"/>
+  </g>
+
+  <g fill="none" stroke="#ff3d55" stroke-width="1"
+     opacity=".7">
+    <path d="M170 230 Q210 130 270 145"/>
+    <path d="M190 270 Q260 320 345 270"/>
+    <path d="M220 190 Q300 120 355 190"/>
+    <path d="M180 245 Q250 290 320 245"/>
+  </g>
+
+  <g fill="#ffca67" filter="url(#goldGlow)">
+    <circle cx="250" cy="430" r="3"/>
+    <circle cx="250" cy="500" r="3"/>
+    <circle cx="250" cy="565" r="3"/>
+  </g>
+</svg>
