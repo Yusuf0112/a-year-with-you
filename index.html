@@ -1,11 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="An invitation to a story made for someone special.">
-  <title>Its For You | A Year With You</title>
+  <meta name="description" content="A little story, a thousand feelings, and one more hope.">
+  <title>Before the New Year Begins | A Year With You</title>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
@@ -13,12 +14,18 @@
   <script src="js/content.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
+
 <body class="page page-invitation">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
     <a class="brand" href="index.html">A Year With You</a>
-    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+
+    <button type="button" class="nav-toggle" id="nav-toggle"
+      aria-controls="site-nav" aria-expanded="false" hidden>
+      Menu
+    </button>
+
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html" aria-current="page">Invitation</a></li>
@@ -33,25 +40,55 @@
 
   <main id="main-content">
     <section class="hero" aria-labelledby="page-title">
-      <figure class="hero-portrait">
-        <img class="hero-image" src="assets/images/hero.jpg" alt="Foto kita berdua" lang="id" data-content-src="heroImage">
+
+      <figure class="hero-portrait rose-portrait">
+        <div class="rose-animation" id="rose-animation"
+          role="img" aria-label="An illustrated vintage red rose">
+          <div class="rose-placeholder" aria-hidden="true">🌹</div>
+        </div>
       </figure>
 
       <div class="hero-content">
-        <h1 id="page-title">The Invitation</h1>
-        <p class="hero-greeting" lang="id">Untuk <span data-content="recipientName">[Nama Pasangan]</span>,</p>
-        <p lang="id" data-content="invitationMessage">Ada sebuah cerita kecil yang ingin aku bagikan denganmu. Pelan-pelan saja, ya. Setiap halamannya aku siapkan untukmu.</p>
+        <h1 id="page-title">Before the New Year Begins</h1>
+
+        <p class="hero-greeting" lang="id">
+          Untuk <span data-content="recipientName">Wawal</span>,
+        </p>
+
+        <p class="invitation-message" lang="id">
+          Sebelum tahun ini berakhir, ada beberapa hal yang ingin aku
+          sampaikan. Tentang kenangan yang masih aku simpan, rasa terima
+          kasih karena pernah memiliki begitu banyak momen indah bersamamu,
+          dan tentang harapan kecil yang diam-diam masih aku punya.
+          Aku nggak tahu apa yang akan terjadi setelah ini, tapi aku ingin
+          kamu tahu bahwa kamu pernah menjadi bagian yang sangat berarti
+          dalam hidupku.
+        </p>
+
         <span class="ornament-divider" aria-hidden="true"></span>
-        <p class="hero-date" lang="id" data-content="specialDate">[Ganti: tanggal istimewa kalian]</p>
-        <p class="chapter-next"><a class="button" href="memories.html">Begin Our Story</a></p>
+
+        <p class="hero-date" lang="id"
+          data-content="specialDate">14 April 2025</p>
+
+        <p class="chapter-next">
+          <a class="button" href="memories.html">Begin Our Story</a>
+        </p>
       </div>
+
     </section>
   </main>
 
   <footer class="site-footer">
-    <p lang="id">Dibuat dengan sepenuh hati oleh <span data-content="senderName">[Nama Kamu]</span>.</p>
-    <button type="button" class="music-toggle" id="music-toggle" aria-pressed="false" hidden>Play music</button>
-    <audio id="bg-music" src="assets/music/our-song.mp3" preload="none" loop></audio>
+    <p lang="id">
+      Dibuat dengan sepenuh hati oleh
+      <span data-content="senderName">Dari orang yang selalu di belakangmu</span>.
+    </p>
+
+    <button type="button" class="music-toggle" id="music-toggle"
+      aria-pressed="false" hidden>Play music</button>
+
+    <audio id="bg-music" src="assets/music/our-song.mp3"
+      preload="none" loop></audio>
   </footer>
 </body>
 </html>
