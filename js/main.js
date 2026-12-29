@@ -252,11 +252,19 @@
         ctx.globalAlpha = 1;
         ctx.shadowBlur = 0;
 
-        if (progress < 1) {
-          window.requestAnimationFrame(render);
-        } else {
-          canvas.classList.add("rose-formed");
-        }
+if (progress < 1) {
+  window.requestAnimationFrame(render);
+} else {
+  var finalRose = document.createElement("img");
+
+  finalRose.src = "assets/images/vintage-rose.svg";
+  finalRose.alt = "";
+  finalRose.setAttribute("aria-hidden", "true");
+  finalRose.className = "rose-static-image";
+
+  container.replaceChildren(finalRose);
+  container.classList.add("rose-ready");
+}
       }
 
       window.requestAnimationFrame(render);
