@@ -339,24 +339,84 @@
   }
 
   /* Background music */
-  function setupMusic() {
-    var audio = document.getElementById("bg-music");
-    var button = document.getElementById("music-toggle");
 
-    if (!audio || !button) return;
+function setupMusic() {
+  var audio = document.getElementById("bg-music");
+  var button = document.getElementById("music-toggle");
 
-    if (content.musicPath) audio.src = content.musicPath;
+  if (!audio || !button) return;
 
-    audio.volume = 0.5;
-    button.hidden = false;
+  if (content.musicPath) audio.src = content.musicPath;
 
-    var resumeAt = parseFloat(load("musicTime")) || 0;
+  audio.volume = 0.5;
+  button.hidden = false;
 
-    if (resumeAt) {
-      audio.addEventListener("loadedmetadata", function () {
-        audio.currentTime = resumeAt;
-      }, { once: true });
+  var resumeAt = parseFloat(load("musicTime")) || 0;
+
+  if (resumeAt) {
+    audio.addEventListener("loadedmetadata", function () {
+      audio.currentTime = resumeAt;
+    }, { once: true });
+  }
+
+  function update() {
+    var playing = !audio.paused;
+    button.textContent = playing ? "Pause music" : "Play music";
+    button.setAttribute("aria-pressed", String(playing));
+  }
+
+  function play() {
+    var attempt = audio.play();
+
+    if (attempt) {
+      attempt.catch(function () {
+        update();
+      });
     }
+  }
+
+  button.addEventListener("click", function () {
+    if (audio.paused) {
+      save("musicOn", "1");
+      play();
+    } else {
+      save("musicOn", "0");
+      audio.pause();
+    }
+  });
+
+  audio.addEventListener("play", update);
+  audio.addEventListener("pause", update);
+
+  audio.addEventListener("error", function () {
+    button.textContent = "Music unavailable";
+    button.disabled = true;
+  });
+
+  window.addEventListener("pagehide", function () {
+    if (audio.currentTime) {
+      save("musicTime", audio.currentTime);
+    }
+  });
+
+  /* Try autoplay when the page opens */
+  play();
+
+  /* Retry after the visitor's first interaction */
+  function startMusicOnce() {
+    if (audio.paused) {
+      play();
+    }
+
+    document.removeEventListener("click", startMusicOnce);
+    document.removeEventListener("touchstart", startMusicOnce);
+    document.removeEventListener("keydown", startMusicOnce);
+  }
+
+  document.addEventListener("click", startMusicOnce);
+  document.addEventListener("touchstart", startMusicOnce);
+  document.addEventListener("keydown", startMusicOnce);
+}
 
     function update() {
       var playing = !audio.paused;
