@@ -54,3 +54,59 @@ body.is-leaving main { animation: none; opacity: 0; }
 .hero-content > :nth-child(2) { animation-delay: 0.3s; }
 .hero-content > :nth-child(3) { animation-delay: 0.5s; }
 .hero-content > :nth-child(n + 4) { animation-delay: 0.7s; }
+
+/* Neon rose laser effects */
+
+@keyframes rose-flicker {
+  0%, 100% {
+    opacity: 1;
+    filter:
+      drop-shadow(0 0 5px rgba(255, 25, 55, 0.8))
+      drop-shadow(0 0 13px rgba(255, 25, 55, 0.4));
+  }
+
+  45% {
+    opacity: 0.94;
+    filter:
+      drop-shadow(0 0 8px rgba(255, 25, 55, 1))
+      drop-shadow(0 0 20px rgba(255, 25, 55, 0.55));
+  }
+
+  50% {
+    opacity: 0.88;
+  }
+}
+
+@keyframes rose-scan {
+  0% { transform: translateY(-100%); opacity: 0; }
+  15% { opacity: 0.5; }
+  85% { opacity: 0.5; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+.rose-particle-canvas.rose-formed {
+  animation: rose-flicker 4s ease-in-out infinite;
+}
+
+.rose-animation::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 45%,
+    rgba(255, 35, 65, 0.07) 50%,
+    transparent 55%
+  );
+  background-size: 100% 200%;
+  animation: rose-scan 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rose-particle-canvas.rose-formed,
+  .rose-ready,
+  .rose-animation::after {
+    animation: none !important;
+  }
+}
