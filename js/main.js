@@ -257,7 +257,7 @@ if (progress < 1) {
 } else {
   var finalRose = document.createElement("img");
 
-  finalRose.src = "assets/images/vintage-rose.svg";
+  finalRose.src = "assets/images/vintage-rose-pixel-art-transparent.png";
   finalRose.alt = "";
   finalRose.setAttribute("aria-hidden", "true");
   finalRose.className = "rose-static-image";
