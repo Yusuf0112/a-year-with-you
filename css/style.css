@@ -560,3 +560,41 @@ section { margin-bottom: 3rem; }
     drop-shadow(0 0 12px rgba(255, 23, 68, 0.8))
     drop-shadow(0 0 18px rgba(255, 190, 80, 0.4));
 }
+
+/* Smooth pixel rose reveal */
+
+.rose-portrait .rose-animation {
+  position: relative;
+  overflow: hidden;
+}
+
+.rose-portrait .rose-particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: opacity 1.8s ease;
+}
+
+.rose-portrait .rose-particle-canvas.rose-fading {
+  opacity: 0;
+}
+
+.rose-portrait .rose-static-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 1rem;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rose-portrait .rose-static-image {
+    opacity: 1;
+    transition: none;
+  }
+}
