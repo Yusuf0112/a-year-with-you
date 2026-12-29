@@ -33,9 +33,7 @@
   function fillContent() {
     document.querySelectorAll("[data-content]").forEach(function (el) {
       var value = lookup(el.dataset.content);
-      if (typeof value === "string") {
-        el.textContent = value;
-      }
+      if (typeof value === "string") el.textContent = value;
     });
 
     document.querySelectorAll("[data-content-src]").forEach(function (el) {
@@ -59,12 +57,10 @@
 
     img.addEventListener("error", missing);
 
-    if (img.complete && !img.naturalWidth) {
-      missing();
-    }
+    if (img.complete && !img.naturalWidth) missing();
   }
 
-  /* Rose assembled from scattered particles */
+  /* Rose particles assembling into the complete rose */
   function setupRoseTransformation() {
     var container = document.getElementById("rose-animation");
     if (!container) return;
@@ -82,20 +78,6 @@
       image.className = "rose-static-image";
       image.setAttribute("aria-hidden", "true");
 
-      image.style.cssText =
-        "display:block;" +
-        "position:relative;" +
-        "width:100%;" +
-        "height:100%;" +
-        "min-height:300px;" +
-        "object-fit:contain;" +
-        "opacity:1;" +
-        "visibility:visible;" +
-        "z-index:2;";
-
-      container.style.position = "relative";
-      container.style.minHeight = "350px";
-
       container.replaceChildren(image);
       container.classList.add("rose-ready");
     }
@@ -108,35 +90,13 @@
         return;
       }
 
-      startAssembly();
+      assembleRose();
     };
 
-    function startAssembly() {
+    function assembleRose() {
       var width = 500;
       var height = 700;
 
-      var canvas = document.createElement("canvas");
-      var ctx = canvas.getContext("2d");
-
-      if (!ctx) {
-        showStaticRose();
-        return;
-      }
-
-      canvas.width = width;
-      canvas.height = height;
-
-      canvas.setAttribute("aria-hidden", "true");
-
-      canvas.style.cssText =
-        "position:absolute;" +
-        "inset:0;" +
-        "width:100%;" +
-        "height:100%;" +
-        "z-index:3;" +
-        "display:block;";
-
-      /* Prepare the rose as a particle target */
       var source = document.createElement("canvas");
       source.width = width;
       source.height = height;
@@ -148,15 +108,16 @@
         return;
       }
 
+      /* Fit the complete rose inside the particle area */
+      var margin = 35;
+
       var scale = Math.min(
-        width / rose.width,
-        height / rose.height
+        (width - margin * 2) / rose.width,
+        (height - margin * 2) / rose.height
       );
 
       var drawWidth = rose.width * scale;
       var drawHeight = rose.height * scale;
-
-      sourceCtx.clearRect(0, 0, width, height);
 
       sourceCtx.drawImage(
         rose,
@@ -170,10 +131,7 @@
 
       try {
         imageData = sourceCtx.getImageData(
-          0,
-          0,
-          width,
-          height
+          0, 0, width, height
         ).data;
       } catch (e) {
         showStaticRose();
@@ -183,19 +141,37 @@
       var particles = [];
       var step = window.innerWidth < 600 ? 7 : 6;
 
-      /* Turn the rose pixels into individual particles */
+      /* Extract the actual red and green pixels */
       for (var y = 0; y < height; y += step) {
         for (var x = 0; x < width; x += step) {
           var index = (y * width + x) * 4;
           var alpha = imageData[index + 3];
 
-          if (alpha < 80) continue;
+          if (alpha < 65) continue;
 
-          var spread = 100 + Math.random() * 230;
+          var startX;
+          var startY;
+
+          /* Particles begin scattered around the frame */
+          var side = Math.floor(Math.random() * 4);
+
+          if (side === 0) {
+            startX = Math.random() * width;
+            startY = -40 - Math.random() * 250;
+          } else if (side === 1) {
+            startX = width + 40 + Math.random() * 250;
+            startY = Math.random() * height;
+          } else if (side === 2) {
+            startX = Math.random() * width;
+            startY = height + 40 + Math.random() * 250;
+          } else {
+            startX = -40 - Math.random() * 250;
+            startY = Math.random() * height;
+          }
 
           particles.push({
-            startX: Math.random() * width,
-            startY: Math.random() * height,
+            startX: startX,
+            startY: startY,
             targetX: x,
             targetY: y,
             color:
@@ -204,19 +180,10 @@
               imageData[index + 1] + "," +
               imageData[index + 2] + "," +
               alpha / 255 + ")",
-            size: 2 + Math.random() * 2.2,
-            delay: Math.random() * 0.22,
-            glow: Math.random() * 5
+            size: step * (0.48 + Math.random() * 0.32),
+            delay: Math.random() * 0.24,
+            glow: Math.random() * 7
           });
-
-          /* Give some particles a wider starting position */
-          var particle = particles[particles.length - 1];
-
-          particle.startX +=
-            (Math.random() - 0.5) * spread;
-
-          particle.startY +=
-            (Math.random() - 0.5) * spread;
         }
       }
 
@@ -225,7 +192,7 @@
         return;
       }
 
-      /* Final complete rose, revealed after assembly */
+      /* Create the final rose underneath the particles */
       var finalRose = document.createElement("img");
 
       finalRose.src = rosePath;
@@ -239,27 +206,47 @@
         "width:100%;" +
         "height:100%;" +
         "object-fit:contain;" +
+        "padding:1rem;" +
         "opacity:0;" +
-        "z-index:2;" +
-        "transition:opacity 1.4s ease;";
+        "z-index:1;" +
+        "transition:opacity 1.5s ease;";
 
-      container.style.position = "relative";
-      container.style.minHeight = "350px";
+      /* Transparent canvas: never cover the rose with black */
+      var canvas = document.createElement("canvas");
+
+      canvas.width = width;
+      canvas.height = height;
+      canvas.className = "rose-particle-canvas";
+      canvas.setAttribute("aria-hidden", "true");
+
+      canvas.style.cssText =
+        "position:absolute;" +
+        "inset:0;" +
+        "width:100%;" +
+        "height:100%;" +
+        "display:block;" +
+        "background:transparent;" +
+        "z-index:2;";
+
+      var ctx = canvas.getContext("2d");
+
+      if (!ctx) {
+        showStaticRose();
+        return;
+      }
 
       container.replaceChildren(finalRose, canvas);
       container.classList.add("rose-ready");
 
       var startTime = 0;
-      var duration = 3800;
+      var duration = 4500;
 
       function ease(t) {
         return 1 - Math.pow(1 - t, 4);
       }
 
       function render(timestamp) {
-        if (!startTime) {
-          startTime = timestamp;
-        }
+        if (!startTime) startTime = timestamp;
 
         var elapsed = timestamp - startTime;
         var progress = Math.min(elapsed / duration, 1);
@@ -310,14 +297,12 @@
         if (progress < 1) {
           window.requestAnimationFrame(render);
         } else {
-          /* Reveal the complete rose */
+          /* Reveal the complete pixel rose */
           finalRose.style.opacity = "1";
 
           window.setTimeout(function () {
-            if (canvas.parentNode) {
-              canvas.remove();
-            }
-          }, 1500);
+            if (canvas.parentNode) canvas.remove();
+          }, 1600);
         }
       }
 
@@ -360,9 +345,7 @@
 
     if (!audio || !button) return;
 
-    if (content.musicPath) {
-      audio.src = content.musicPath;
-    }
+    if (content.musicPath) audio.src = content.musicPath;
 
     audio.volume = 0.5;
     button.hidden = false;
@@ -405,14 +388,10 @@
     });
 
     window.addEventListener("pagehide", function () {
-      if (audio.currentTime) {
-        save("musicTime", audio.currentTime);
-      }
+      if (audio.currentTime) save("musicTime", audio.currentTime);
     });
 
-    if (load("musicOn") === "1") {
-      play();
-    }
+    if (load("musicOn") === "1") play();
   }
 
   /* Floating gold dust and petals */
