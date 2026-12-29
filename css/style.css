@@ -444,3 +444,106 @@ section { margin-bottom: 3rem; }
     border-radius: 8px;
   }
 }
+
+/* =========================================
+   NEON ROSE TRANSFORMATION
+   ========================================= */
+
+.hero-portrait.rose-portrait {
+  position: relative;
+  width: 100%;
+  max-width: 27rem;
+  aspect-ratio: 5 / 7;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #030203;
+  border: 1px solid rgba(214, 181, 116, 0.65);
+  border-radius: 2px;
+  box-shadow:
+    0 0 15px rgba(255, 20, 55, 0.12),
+    0 0 35px rgba(214, 181, 116, 0.08),
+    inset 0 0 35px rgba(0, 0, 0, 0.9);
+}
+
+.rose-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  z-index: 2;
+  border: 1px solid rgba(214, 181, 116, 0.25);
+  pointer-events: none;
+}
+
+.rose-portrait::after {
+  content: none;
+}
+
+.rose-animation {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 3px,
+      rgba(255, 255, 255, 0.018) 4px
+    ),
+    #030203;
+}
+
+.rose-placeholder {
+  color: #ff263f;
+  font-size: 5rem;
+  filter: drop-shadow(0 0 12px #ff1744);
+}
+
+.rose-particle-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #030203;
+  opacity: 1;
+  transition: opacity 1.2s ease;
+}
+
+.rose-particle-canvas.rose-formed {
+  filter:
+    drop-shadow(0 0 5px rgba(255, 20, 55, 0.8))
+    drop-shadow(0 0 13px rgba(255, 20, 55, 0.35));
+}
+
+.rose-static-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 1.5rem;
+  background: #030203;
+  filter:
+    drop-shadow(0 0 6px rgba(255, 20, 55, 0.8))
+    drop-shadow(0 0 15px rgba(255, 20, 55, 0.4));
+}
+
+.rose-ready {
+  animation: rose-background-glow 5s ease-in-out infinite;
+}
+
+@keyframes rose-background-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 15px rgba(255, 20, 55, 0.12),
+      inset 0 0 35px rgba(0, 0, 0, 0.9);
+  }
+
+  50% {
+    box-shadow:
+      0 0 24px rgba(255, 20, 55, 0.28),
+      0 0 35px rgba(214, 181, 116, 0.12),
+      inset 0 0 35px rgba(0, 0, 0, 0.9);
+  }
+}
